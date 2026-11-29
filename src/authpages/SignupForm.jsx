@@ -52,7 +52,7 @@ function SignupForm() {
       return;
     }
 
-    //calling the registration function you received from useRegister()
+    //pass the data received to useSignup()
     try {
       const data = await mutateAsync({
         name: formData.name,

@@ -4,8 +4,9 @@ import {
   resetPassword,
   updatePassword,
   logoutUser,
+  getCurrentUser,
 } from "@/services/auth.service";
-import { useMutation } from "@tanstack/react-query";
+import { useMutation, useQuery } from "@tanstack/react-query";
 
 export const useSignUp = () => {
   return useMutation({
@@ -37,8 +38,11 @@ export const useLogOut = () => {
   });
 };
 
+// we use query hook for getting data not passing them
 export const useGetUser = () => {
-  return useMutation({
-    mutationFn: logoutUser,
+  return useQuery({
+    queryKey: ["currentUser"],
+    queryFn: getCurrentUser,
+    retry: false, // Avoid repeatedly retrying authentication failures.
   });
 };

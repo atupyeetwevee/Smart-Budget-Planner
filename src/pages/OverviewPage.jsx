@@ -6,6 +6,7 @@ import RecentTransactionTable from "@/components/RecentTransactionTable";
 import LiveEmoji from "@/components/LiveEmoji";
 import { useEffect, useState } from "react";
 import { getCurrentUser } from "@/services/auth.service";
+import { useGetUser } from "@/hooks/useAuth";
 
 function OverviewPage() {
   const summaryCards = [
@@ -35,26 +36,14 @@ function OverviewPage() {
     },
   ];
 
-  const [user, setUser] = useState(null);
-
-  useEffect(() => {
-    const fetchUser = async () => {
-      try {
-        const currentUser = await getCurrentUser();
-        setUser(currentUser);
-      } catch (error) {
-        console.error(error.message);
-      }
-    };
-
-    fetchUser();
-  }, []);
+  const { data: user, isLoading } = useGetUser();
+  console.log(user);
 
   return (
     <>
       <div className="flex flex-1 flex-col gap-4 min-h-0 p-4">
         <header className="flex h-16 shrink-0 items-center gap-2 border-b px-4 text-3xl font-bold"></header>
-        <div className="w-full h-50 px-4 py-4 rounded-2xl bg-lime-300/80 border border-gray-400/80">
+        <div className="w-full h-40 px-4 py-4 rounded-2xl bg-sidebar border border-gray-400/20">
           <h1 className="text-3xl font-bold">
             Welcome, {user?.user_metadata?.full_name}
           </h1>
@@ -88,7 +77,7 @@ function OverviewPage() {
               <p>Your savings goal of TZS 300,000 is achievable this month!</p>
               <Button
                 variant="outline"
-                className="bg-lime-300/80 hover:bg-chart-4 text-white"
+                className="bg-sidebar hover:bg-chart-4 text-white"
               >
                 View Details
                 <LucideArrowRight />
@@ -99,7 +88,7 @@ function OverviewPage() {
             <div className="col-span-2 bg-muted rounded-xl aspect-auto p-4">
               <div className="flex gap-5 justify-between">
                 <h2 className="font-bold">Recent Transactions</h2>
-                <Button className="bg-lime-300/80 hover:bg-chart-4">
+                <Button className="bg-sidebar hover:bg-chart-4">
                   See all <LucideArrowRight />
                 </Button>
               </div>

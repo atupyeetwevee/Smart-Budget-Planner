@@ -13,6 +13,7 @@ import {
 import TransactionForm from "./TransactionForm";
 
 import TransactionTable from "./TransactionTable";
+import { Separator } from "../ui/separator";
 
 // Create the income and expenses dashboard.
 function IncomeExpensesTab() {
@@ -43,7 +44,10 @@ function IncomeExpensesTab() {
         </TabsList>
 
         {/* Display the income section. */}
-        <TabsContent value="income" className="space-y-4">
+        <TabsContent
+          value="income"
+          className="space-y-4 p-4 bg-white border border-sidebar/40 rounded-xl"
+        >
           {/* Display the income heading and add button. */}
           <div className="flex items-center justify-between">
             <h2 className="font-semibold">Your Income Sources</h2>
@@ -56,13 +60,16 @@ function IncomeExpensesTab() {
               + Add Income
             </button>
           </div>
-
+          <Separator orientation="horizontal" />
           {/* Display saved income transactions. */}
           <TransactionTable type="income" />
         </TabsContent>
 
         {/* Display the expenses section. */}
-        <TabsContent value="expenses" className="space-y-4">
+        <TabsContent
+          value="expenses"
+          className="space-y-4 p-4 bg-white border border-sidebar/40 rounded-xl"
+        >
           {/* Display the expense heading and add button. */}
           <div className="flex items-center justify-between">
             <h2 className="font-semibold">Monthly Expenses</h2>
@@ -75,7 +82,7 @@ function IncomeExpensesTab() {
               + Add Expense
             </button>
           </div>
-
+          <Separator orientation="horizontal" />
           {/* Display saved expense transactions. */}
           <TransactionTable type="expense" />
         </TabsContent>

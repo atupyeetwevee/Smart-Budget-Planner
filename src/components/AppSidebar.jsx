@@ -65,14 +65,14 @@ function AppSidebar({ collapsible, ...props }) {
         {data.navMain.map((item) => (
           <SidebarGroup key={item.title} className="">
             <div className="flex justify-between">
-              <SidebarGroupLabel className="group-data-[collapsible=icon]:hidden">
+              <SidebarGroupLabel className="group-data-[collapsible=icon]:hidden text-lg tracking-tighter">
                 {item.title}
               </SidebarGroupLabel>
               <SidebarTrigger className="" />
             </div>
 
             <SidebarGroupContent>
-              <SidebarMenu>
+              <SidebarMenu className="py-8">
                 {item.items.map((item) => (
                   <SidebarMenuItem key={item.title}>
                     <SidebarMenuButton asChild isActive={item.isActive}>

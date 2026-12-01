@@ -57,7 +57,7 @@ const data = {
   ],
 };
 
-function AppSidebar({ ...props }) {
+function AppSidebar({ collapsible, ...props }) {
   return (
     <Sidebar {...props}>
       <SidebarContent className="flex flex-row justify-between">
@@ -65,7 +65,9 @@ function AppSidebar({ ...props }) {
         {data.navMain.map((item) => (
           <SidebarGroup key={item.title} className="">
             <div className="flex justify-between">
-              <SidebarGroupLabel className="">{item.title}</SidebarGroupLabel>
+              <SidebarGroupLabel className="group-data-[collapsible=icon]:hidden">
+                {item.title}
+              </SidebarGroupLabel>
               <SidebarTrigger className="" />
             </div>
 

@@ -82,9 +82,9 @@ function SignupForm() {
   };
   return (
     <>
-      <form onSubmit={handleSignUp} className="p-6 md:p-8">
-        <FieldGroup>
-          <div className="flex flex-col items-center gap-2 text-center">
+      <form onSubmit={handleSignUp} className="p-6 md:p-6.5">
+        <FieldGroup className="gap-4">
+          <div className="flex flex-col items-center gap-1 text-center">
             <h1 className="text-2xl font-bold">Create your account</h1>
             <p className="text-xs text-balance text-muted-foreground">
               Enter your email below to create your account
@@ -113,10 +113,10 @@ function SignupForm() {
               required
               onChange={handleChange}
             />
-            <FieldDescription className="text-xs">
+            {/* <FieldDescription className="text-xs">
               We&apos;ll use this to contact you. We will not share your email
               with anyone else.
-            </FieldDescription>
+            </FieldDescription> */}
           </Field>
           <Field>
             <Field className="grid grid-cols-2 gap-4">
@@ -171,9 +171,9 @@ function SignupForm() {
                 )} */}
               </Field>
             </Field>
-            <FieldDescription className="text-xs">
+            {/* <FieldDescription className="text-xs">
               Must be at least 8 characters long.
-            </FieldDescription>
+            </FieldDescription> */}
             {message && (
               <p
                 className={`text-sm ${

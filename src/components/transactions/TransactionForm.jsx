@@ -62,15 +62,12 @@ function TransactionForm({ type, onSuccess }) {
     }
   };
 
-  // Render the transaction form.
   return (
     <form onSubmit={handleSubmit} className="space-y-4">
-      {/* Display the appropriate form heading. */}
       <h2 className="text-lg font-semibold">
         {type === "income" ? "Income Details" : "Expense Details"}
       </h2>
 
-      {/* Collect the income source or expense name. */}
       <div className="space-y-2">
         <label htmlFor="name">
           {type === "income" ? "Income Source" : "Expense Name"}
@@ -87,7 +84,6 @@ function TransactionForm({ type, onSuccess }) {
         />
       </div>
 
-      {/* Collect the transaction category. */}
       <div className="space-y-2">
         <label htmlFor="category">Category</label>
 
@@ -101,7 +97,6 @@ function TransactionForm({ type, onSuccess }) {
         >
           <option value="">Select category</option>
 
-          {/* Display income categories. */}
           {type === "income" ? (
             <>
               <option value="Salary">Salary</option>
@@ -111,7 +106,6 @@ function TransactionForm({ type, onSuccess }) {
               <option value="Other">Other</option>
             </>
           ) : (
-            /* Display expense categories. */
             <>
               <option value="Rent">Rent</option>
               <option value="Food">Food</option>
@@ -125,7 +119,6 @@ function TransactionForm({ type, onSuccess }) {
         </select>
       </div>
 
-      {/* Collect the transaction amount. */}
       <div className="space-y-2">
         <label htmlFor="amount">Amount (TZS)</label>
 
@@ -143,7 +136,6 @@ function TransactionForm({ type, onSuccess }) {
         />
       </div>
 
-      {/* Collect the transaction date. */}
       <div className="space-y-2">
         <label htmlFor="transaction_date">Date</label>
 
@@ -158,14 +150,12 @@ function TransactionForm({ type, onSuccess }) {
         />
       </div>
 
-      {/* Display any errors returned from the submission. */}
       {message && (
         <p className="text-sm text-destructive" role="alert">
           {message}
         </p>
       )}
 
-      {/* Submit the transaction to Supabase. */}
       <button
         type="submit"
         disabled={isPending}
@@ -177,5 +167,4 @@ function TransactionForm({ type, onSuccess }) {
   );
 }
 
-// Export the reusable transaction form.
 export default TransactionForm;

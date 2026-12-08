@@ -3,6 +3,7 @@
 import {
   Sidebar,
   SidebarContent,
+  SidebarFooter,
   SidebarGroup,
   SidebarGroupContent,
   SidebarGroupLabel,
@@ -60,54 +61,40 @@ const data = {
 function AppSidebar({ ...props }) {
   return (
     <Sidebar collapsible="icon" {...props}>
-      {/* <SidebarHeader>
-        <TeamSwitcher teams={data.teams} />
-      </SidebarHeader> */}
+      <SidebarHeader>{/* <TeamSwitcher items={data.items} /> */}</SidebarHeader>
       <SidebarContent>
-        <NavMain items={data.navMain} />
-        {/* <NavProjects projects={data.projects} /> */}
+        {data.navMain.map((item) => (
+          <SidebarGroup key={item.title} className="">
+            <div className="flex justify-between">
+              <SidebarGroupLabel className="group-data-[collapsible=icon]:hidden text-lg tracking-tighter">
+                {item.title}
+              </SidebarGroupLabel>
+              <SidebarTrigger className="" />
+            </div>
+
+            <SidebarGroupContent>
+              <SidebarMenu className="py-8">
+                {item.items.map((item) => (
+                  <SidebarMenuItem key={item.title}>
+                    <SidebarMenuButton asChild isActive={item.isActive}>
+                      <a
+                        href={item.url}
+                        className="flex gap-2 items-center w-full"
+                      >
+                        <Icon icon={item.icon} /> {item.title}
+                      </a>
+                    </SidebarMenuButton>
+                  </SidebarMenuItem>
+                ))}
+              </SidebarMenu>
+            </SidebarGroupContent>
+          </SidebarGroup>
+        ))}
       </SidebarContent>
-      <SidebarFooter>{/* <NavUser user={data.user} /> */}</SidebarFooter>
+      <SidebarFooter>{/* <NavUser user={data.user} /> */}</SidebarFooter>{" "}
       <SidebarRail />
     </Sidebar>
   );
 }
-// function AppSidebar({ ...props }) {
-//   return (
-//     <Sidebar collapsible="icon" {...props}>
-//       <SidebarContent className="flex flex-row justify-between">
-//         {/* We create a SidebarGroup for each parent. */}
-//         {data.navMain.map((item) => (
-//           <SidebarGroup key={item.title} className="">
-//             <div className="flex justify-between">
-//               <SidebarGroupLabel className="group-data-[collapsible=icon]:hidden text-lg tracking-tighter">
-//                 {item.title}
-//               </SidebarGroupLabel>
-//               <SidebarTrigger className="" />
-//             </div>
-
-//             <SidebarGroupContent>
-//               <SidebarMenu className="py-8">
-//                 {item.items.map((item) => (
-//                   <SidebarMenuItem key={item.title}>
-//                     <SidebarMenuButton asChild isActive={item.isActive}>
-//                       <a
-//                         href={item.url}
-//                         className="flex gap-2 items-center w-full"
-//                       >
-//                         <Icon icon={item.icon} /> {item.title}
-//                       </a>
-//                     </SidebarMenuButton>
-//                   </SidebarMenuItem>
-//                 ))}
-//               </SidebarMenu>
-//             </SidebarGroupContent>
-//           </SidebarGroup>
-//         ))}
-//       </SidebarContent>
-//       <SidebarRail />
-//     </Sidebar>
-//   );
-// }
 
 export default AppSidebar;

@@ -44,6 +44,7 @@ function IncomeExpensesTab() {
         </TabsList>
 
         {/* Display the income section. */}
+
         <TabsContent
           value="income"
           className="space-y-4 p-4 bg-white border border-sidebar/40 rounded-xl"

@@ -28,25 +28,27 @@ function TransactionTable({ type }) {
   return (
     <div className="">
       <Table>
-        <TableBody>
+        <TableBody className="">
           {/* Display the retrieved transaction records. */}
           {filteredTransactions.length > 0 ? (
             filteredTransactions.map((transaction) => (
-              <tr key={transaction.id} className="border-b">
-                {/* Display the income source or expense name. */}
-                <td className="p-3">{transaction.name}</td>
+              <>
+                <tr key={transaction.id} className="border-b">
+                  {/* Display the income source or expense name. */}
+                  <td className="p-3">{transaction.name}</td>
 
-                {/* Display the transaction category. */}
-                <td className="p-3">{transaction.category}</td>
+                  {/* Display the transaction category. */}
+                  <td className="p-3">{transaction.category}</td>
 
-                {/* Display the formatted transaction amount. */}
-                <td className="p-3 font-medium">
-                  {formatAmount(transaction.amount)}
-                </td>
+                  {/* Display the formatted transaction amount. */}
+                  <td className="p-3 font-medium">
+                    {formatAmount(transaction.amount)}
+                  </td>
 
-                {/* Display the transaction date. */}
-                <td className="p-3">{transaction.transaction_date}</td>
-              </tr>
+                  {/* Display the transaction date. */}
+                  <td className="p-3">{transaction.transaction_date}</td>
+                </tr>
+              </>
             ))
           ) : (
             // Display a message when there are no records.
@@ -57,6 +59,7 @@ function TransactionTable({ type }) {
             </tr>
           )}
         </TableBody>
+        <div className="bg-background w-full h-20"></div>
       </Table>
     </div>
   );

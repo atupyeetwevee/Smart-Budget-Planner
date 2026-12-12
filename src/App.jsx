@@ -12,6 +12,7 @@ import SavingsPage from "./pages/SavingsPage";
 import FinancialReportPage from "./pages/FinancialReportPage";
 import ForgotPassword from "./authpages/ForgotPassword";
 import UpdatePassword from "./authpages/updatePassword";
+import ProtectedRoutes from "./layouts/ProtectedRoutes";
 
 function App() {
   return (
@@ -26,7 +27,14 @@ function App() {
         </Route>
 
         {/* Main pages */}
-        <Route path="/" element={<AppLayout />}>
+        <Route
+          path="/"
+          element={
+            <ProtectedRoutes>
+              <AppLayout />
+            </ProtectedRoutes>
+          }
+        >
           <Route path="/" element={<OverviewPage />} />
           <Route path="income&expenses" element={<IncomePage />} />
           <Route path="savings" element={<SavingsPage />} />

@@ -43,7 +43,7 @@ function LoginForm() {
     try {
       await mutateAsync(formData);
 
-      navigate("/");
+      navigate("/", { replace: true });
     } catch (error) {
       setMessage(error.message);
     }

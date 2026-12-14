@@ -6,7 +6,7 @@ import {
 import AppSidebar from "../components/AppSidebar";
 import { Outlet } from "react-router-dom";
 
-export default function Page() {
+export default function AppLayout() {
   return (
     <SidebarProvider>
       <div className="flex justify-between">

@@ -1,5 +1,6 @@
 // import { SearchForm } from "@/components/search-form";
 // import { VersionSwitcher } from "@/components/version-switcher";
+import LogoutPage from "@/authpages/LogoutPage";
 import {
   Sidebar,
   SidebarContent,
@@ -91,7 +92,12 @@ function AppSidebar({ ...props }) {
           </SidebarGroup>
         ))}
       </SidebarContent>
-      <SidebarFooter>{/* <NavUser user={data.user} /> */}</SidebarFooter>{" "}
+      <SidebarFooter>
+        {/* <NavUser user={data.user} /> */}
+        <div className="mt-auto">
+          <LogoutPage />
+        </div>
+      </SidebarFooter>
       <SidebarRail />
     </Sidebar>
   );

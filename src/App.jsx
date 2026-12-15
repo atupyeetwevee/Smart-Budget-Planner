@@ -27,20 +27,15 @@ function App() {
         </Route>
 
         {/* Main pages */}
-        <Route
-          path="/"
-          element={
-            <ProtectedRoutes>
-              <AppLayout />
-            </ProtectedRoutes>
-          }
-        >
-          <Route path="/" element={<OverviewPage />} />
-          <Route path="income&expenses" element={<IncomePage />} />
-          <Route path="savings" element={<SavingsPage />} />
-          <Route path="report" element={<FinancialReportPage />} />
-          <Route path="budget" element={<BudgetPage />} />
-          <Route path="settings" element={<SettingsPage />} />
+        <Route element={<ProtectedRoutes />}>
+          <Route element={<AppLayout />}>
+            <Route path="/" element={<OverviewPage />} />
+            <Route path="income&expenses" element={<IncomePage />} />
+            <Route path="savings" element={<SavingsPage />} />
+            <Route path="report" element={<FinancialReportPage />} />
+            <Route path="budget" element={<BudgetPage />} />
+            <Route path="settings" element={<SettingsPage />} />
+          </Route>
         </Route>
       </Routes>
     </BrowserRouter>

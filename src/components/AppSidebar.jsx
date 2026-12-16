@@ -15,7 +15,9 @@ import {
   SidebarRail,
   SidebarTrigger,
 } from "@/components/ui/sidebar";
+import { useLogOut } from "@/hooks/useAuth";
 import { Icon } from "@iconify/react";
+import { useNavigate } from "react-router-dom";
 
 // This is sample data.
 const data = {
@@ -54,12 +56,25 @@ const data = {
           url: "/settings",
           icon: "mdi:settings",
         },
+        // {
+        //   title: "LogOut",
+        //   url: "/login",
+        //   icon: "streamline:logout-1-solid",
+        // },
       ],
     },
   ],
 };
 
 function AppSidebar({ ...props }) {
+  const navigate = useNavigate();
+  const { mutate: logout, isPending } = useLogOut();
+
+  const handleLogout = () => {
+    logout();
+    navigate("/login");
+  };
+
   return (
     <Sidebar collapsible="icon" {...props}>
       <SidebarHeader>{/* <TeamSwitcher items={data.items} /> */}</SidebarHeader>
@@ -93,10 +108,18 @@ function AppSidebar({ ...props }) {
         ))}
       </SidebarContent>
       <SidebarFooter>
-        {/* <NavUser user={data.user} /> */}
-        <div className="mt-auto">
-          <LogoutPage />
-        </div>
+        <SidebarMenu>
+          <SidebarMenuItem>
+            <SidebarMenuButton
+              onClick={handleLogout}
+              disabled={isPending}
+              tooltip="Logout"
+            >
+              <Icon icon="streamline:logout-1-solid" width="22" />
+              <span>{isPending ? "Logging out..." : "Logout"}</span>
+            </SidebarMenuButton>
+          </SidebarMenuItem>
+        </SidebarMenu>
       </SidebarFooter>
       <SidebarRail />
     </Sidebar>

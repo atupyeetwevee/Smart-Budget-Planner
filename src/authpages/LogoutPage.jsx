@@ -18,12 +18,7 @@ const LogoutPage = () => {
     navigate("/login", { replace: true });
   };
 
-  return (
-    <button onClick={handleLogout}>
-      <LogOut size={20} />
-      {/* <span>Logout</span> */}
-    </button>
-  );
+  return <button onClick={handleLogout}></button>;
 };
 
 export default LogoutPage;

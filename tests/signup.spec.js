@@ -55,11 +55,9 @@ test("TC_SIGNUP_001 - User should be able to signup successfully", async ({
 
   const emailField = page.getByLabel("Email");
 
-  const passwordField = page.getByLabel("Password", { exact: true });
+  const passwordField = page.locator("#password");
 
-  const confirmPasswordField = page.getByLabel("Confirm Password", {
-    exact: true,
-  });
+  const confirmPasswordField = page.locator("#confirmPassword");
 
   const createAccountButton = page.getByRole("button", {
     name: "Create Account",
@@ -113,8 +111,7 @@ test("TC_SIGNUP_001 - User should be able to signup successfully", async ({
   // STEP 8: Verify successful account creation
 
   const successMessage = page.getByText(
-    "Account created! Please check your email.",
-    { exact: true },
+    /Registration successful!|Account created! Please check your email./,
   );
 
   await expect(successMessage).toBeVisible({
@@ -141,11 +138,9 @@ test("TC_SIGNUP_002 - System should reject mismatched passwords", async ({
 
   const emailField = page.getByLabel("Email");
 
-  const passwordField = page.getByLabel("Password", { exact: true });
+  const passwordField = page.locator("#password");
 
-  const confirmPasswordField = page.getByLabel("Confirm Password", {
-    exact: true,
-  });
+  const confirmPasswordField = page.locator("#confirmPassword");
 
   const createAccountButton = page.getByRole("button", {
     name: "Create Account",

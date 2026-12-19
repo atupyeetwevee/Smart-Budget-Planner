@@ -8,6 +8,7 @@ const signupPath = process.env.SIGNUP_PATH || "/signup";
 
 // Valid test password
 const validPassword = "StrongPass@12345";
+const validConfirmPassword = validPassword;
 
 // Generate a unique email for every successful signup attempt
 function generateUniqueEmail() {
@@ -54,9 +55,11 @@ test("TC_SIGNUP_001 - User should be able to signup successfully", async ({
 
   const emailField = page.getByLabel("Email");
 
-  const passwordField = page.getByLabel("Password");
+  const passwordField = page.getByLabel("Password", { exact: true });
 
-  const confirmPasswordField = page.getByLabel("Confirm Password");
+  const confirmPasswordField = page.getByLabel("Confirm Password", {
+    exact: true,
+  });
 
   const createAccountButton = page.getByRole("button", {
     name: "Create Account",
@@ -90,7 +93,7 @@ test("TC_SIGNUP_001 - User should be able to signup successfully", async ({
 
   await passwordField.fill(validPassword);
 
-  await confirmPasswordField.fill(validPassword);
+  await confirmPasswordField.fill(validConfirmPassword);
 
   // STEP 6: Verify that the entered information
   // has been populated correctly
@@ -101,7 +104,7 @@ test("TC_SIGNUP_001 - User should be able to signup successfully", async ({
 
   await expect(passwordField).toHaveValue(validPassword);
 
-  await expect(confirmPasswordField).toHaveValue(validPassword);
+  await expect(confirmPasswordField).toHaveValue(validConfirmPassword);
 
   // STEP 7: Submit the registration form
 
@@ -138,9 +141,11 @@ test("TC_SIGNUP_002 - System should reject mismatched passwords", async ({
 
   const emailField = page.getByLabel("Email");
 
-  const passwordField = page.getByLabel("Password");
+  const passwordField = page.getByLabel("Password", { exact: true });
 
-  const confirmPasswordField = page.getByLabel("Confirm Password");
+  const confirmPasswordField = page.getByLabel("Confirm Password", {
+    exact: true,
+  });
 
   const createAccountButton = page.getByRole("button", {
     name: "Create Account",

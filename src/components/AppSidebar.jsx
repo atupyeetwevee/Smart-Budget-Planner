@@ -1,6 +1,5 @@
 // import { SearchForm } from "@/components/search-form";
 // import { VersionSwitcher } from "@/components/version-switcher";
-import LogoutPage from "@/authpages/LogoutPage";
 import {
   Sidebar,
   SidebarContent,
